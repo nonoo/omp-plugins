@@ -1,6 +1,6 @@
-# nonoo
+# Nonoo's omp plugins
 
-Marketplace of [omp](https://omp.sh) plugins by [nonoo](https://github.com/nonoo).
+Marketplace of [omp](https://omp.sh) plugins by [nonoo](https://github.com/nonoo), named `nonoo`.
 
 ## Plugins
 
@@ -30,6 +30,31 @@ omp plugin install context-usage@nonoo
 Restart omp after installing: extensions are loaded at startup.
 
 To install for one project only, add `--scope project` to the install command.
+
+## Show plugin entries in the status line
+
+Both plugins publish their entry with `ctx.ui.setStatus(key, text)`. omp shows extension statuses through the `status` status-line segment and/or as status rows under the bar.
+
+To put the entries in the status line bar, use the `custom` preset and include the `status` segment in `~/.omp/agent/config.yml`:
+
+```yaml
+statusLine:
+  preset: custom
+  leftSegments: [pi, model, mode, path, git, status, cost]
+  rightSegments: [session_name]
+  showHookStatus: false
+```
+
+With both plugins installed the `status` segment shows e.g. `12.3K/200K · $1.23 ☀️`, ordered by status key.
+
+Alternatively, show each extension status as its own row below the status line (`showHookStatus` defaults to `true`):
+
+```yaml
+statusLine:
+  showHookStatus: true
+```
+
+If you enable both the `status` segment and `showHookStatus`, the entries appear in the bar and again below it. Pick one. Segment lists apply only when `preset: custom`.
 
 ## daily-spend
 
