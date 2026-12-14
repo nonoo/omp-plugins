@@ -1,0 +1,9 @@
+{
+  "name": "omp-daily-spend",
+  "version": "1.0.0",
+  "description": "Show today's model spend in the status line",
+  "license": "MIT",
+  "omp": {
+    "extensions": ["./src/daily-spend.ts"]
+  }
+}

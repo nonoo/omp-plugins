@@ -1,0 +1,12 @@
+{
+  "name": "omp-plugins",
+  "owner": { "name": "nonoo" },
+  "plugins": [
+    {
+      "name": "daily-spend",
+      "description": "Show today's model spend in the status line",
+      "version": "1.0.0",
+      "source": "./plugins/daily-spend"
+    }
+  ]
+}
