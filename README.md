@@ -1,4 +1,4 @@
-# omp-plugins
+# nonoo
 
 Marketplace of [omp](https://omp.sh) plugins by [nonoo](https://github.com/nonoo).
 
@@ -15,16 +15,16 @@ Add the marketplace, then install a plugin by name. Inside an omp session:
 
 ```text
 /marketplace add nonoo/omp-plugins
-/marketplace install daily-spend@omp-plugins
-/marketplace install context-usage@omp-plugins
+/marketplace install daily-spend@nonoo
+/marketplace install context-usage@nonoo
 ```
 
 Or from your shell:
 
 ```sh
 omp plugin marketplace add nonoo/omp-plugins
-omp plugin install daily-spend@omp-plugins
-omp plugin install context-usage@omp-plugins
+omp plugin install daily-spend@nonoo
+omp plugin install context-usage@nonoo
 ```
 
 Restart omp after installing: extensions are loaded at startup.
