@@ -33,9 +33,9 @@ To install for one project only, add `--scope project` to the install command.
 
 ## Show plugin entries in the status line
 
-Both plugins publish their entry with `ctx.ui.setStatus(key, text)`. omp shows extension statuses through the `status` status-line segment and/or as status rows under the bar.
+Both plugins publish their entry with `ctx.ui.setStatus(key, text)`. The `status` status-line segment renders every extension status in the bar, separated by a dot and ordered by key. With both plugins installed it shows e.g. `12.3K/200K · $1.23 ☀️` (`context-usage` then `daily-spend`).
 
-To put the entries in the status line bar, use the `custom` preset and include the `status` segment in `~/.omp/agent/config.yml`:
+Minimal custom status line with both entries in the bar (`~/.omp/agent/config.yml`):
 
 ```yaml
 statusLine:
@@ -45,7 +45,43 @@ statusLine:
   showHookStatus: false
 ```
 
-With both plugins installed the `status` segment shows e.g. `12.3K/200K · $1.23 ☀️`, ordered by status key.
+Full example — the status line config used by this repo's author, with `status` between `pr` and `cost`:
+
+```yaml
+statusLine:
+  preset: custom
+  transparent: false
+  compactThinkingLevel: false
+  separator: block
+  contextLine: off
+  showHookStatus: false
+  leftSegments:
+    - pi
+    - vim
+    - model
+    - mode
+    - collab
+    - stream
+    - path
+    - git
+    - pr
+    - status
+    - cost
+  rightSegments:
+    - session_name
+  segmentOptions:
+    model:
+      showThinkingLevel: true
+    path:
+      abbreviate: true
+      maxLength: 40
+      stripWorkPrefix: true
+    git:
+      showBranch: true
+      showStaged: true
+      showUnstaged: true
+      showUntracked: true
+```
 
 Alternatively, show each extension status as its own row below the status line (`showHookStatus` defaults to `true`):
 
