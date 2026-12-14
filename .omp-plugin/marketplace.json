@@ -7,6 +7,12 @@
       "description": "Show today's model spend in the status line",
       "version": "1.0.0",
       "source": "./plugins/daily-spend"
+    },
+    {
+      "name": "context-usage",
+      "description": "Show context window usage in the status line",
+      "version": "1.0.0",
+      "source": "./plugins/context-usage"
     }
   ]
 }

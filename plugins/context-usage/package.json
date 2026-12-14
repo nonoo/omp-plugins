@@ -1,0 +1,9 @@
+{
+  "name": "omp-context-usage",
+  "version": "1.0.0",
+  "description": "Show context window usage in the status line",
+  "license": "MIT",
+  "omp": {
+    "extensions": ["./src/context-usage.ts"]
+  }
+}
